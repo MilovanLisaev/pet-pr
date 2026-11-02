@@ -47,13 +47,6 @@ document.addEventListener("DOMContentLoaded", function() {
   modal.close();
  });
 
-  document.body.insertAdjacentHTML('beforeend', footerHTML);
-  
-  const yearSpan = document.getElementById("year");
-  if (yearSpan) {
-    yearSpan.textContent = new Date().getFullYear();
-  }
-
 
  const eventBanner = document.getElementById("event-banner");
   
@@ -69,12 +62,14 @@ document.addEventListener("DOMContentLoaded", function() {
       { name: "Аделрик", day: 29, month: 8, img: "images/char-41-Adelrik.jpg" },
       { name: "Милан", day: 1, month: 6, img: "images/char-51-Milan.jpg" },
       { name: "Ефим", day: 2, month: 5, img: "images/char-61-Efim.jpg" },
+      { name: "Ванзен", day: 3, month: 12, img: "images/char-71-Vanzen.jpg" },
       { name: "Смелун", day: 16, month: 8, img: "images/char-81-Smelun.jpg" },
       { name: "Елена", day: 18, month: 5, img: "images/char-91-Elena.jpg" },
       { name: "Леса", day: 18, month: 12, img: "images/char-101-Lesa.jpg" },
       { name: "Гоззо", day: 21, month: 10, img: "images/char-111-Gozzo.jpg" },
       { name: "Андрей", day: 31, month: 10, img: "images/char-121-Andrey.jpg" },
-      { name: "Лессе", day: 27, month: 7, img: "images/char-22-Lesse.jpg" },
+      { name: "Вцлав", day: 4, month: 11, img: "images/char-12-Vaclav.jpg" },
+      { name: "Лессе", day: 25, month: 7, img: "images/char-22-Lesse.jpg" },
       { name: "Гриффин", day: 13, month: 3, img: "images/char-32-Griffin.jpg" },
       { name: "Софос", day: 24, month: 5, img: "images/char-42-Sophos.jpg" },
       { name: "Гесперос", day: 13, month: 8, img: "images/char-52-Hesperos.jpg" },
