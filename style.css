@@ -246,10 +246,10 @@ h1 {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.lora-<uniquifier> {
+.lora-uniquifier> {
   font-family: "Lora", serif;
   font-optical-sizing: auto;
-  font-weight: <weight>;
+  font-weight: weight;
   font-style: normal;
 }
 
@@ -338,11 +338,18 @@ h1 {
 }
 
 .event-banner img {
-  width: 70px;
-  height: 70px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #674e03;
+  box-shadow: 0 0 15px rgba(112, 8, 191, 0.7);
+  animation: birthday-pulse 2s infinite;
+}
+
+@keyframes birthday-pulse {
+  0% { box-shadow: 0 0 10px rgba(112, 8, 191, 0.7); transform: scale(1); }
+  50% { box-shadow: 0 0 25px rgba(6, 143, 102, 0.9); transform: scale(1.02); }
 }
 
 footer {
@@ -352,4 +359,82 @@ footer {
   border-top: 1px solid #ddd;
   color: #888;
   font-size: 0.9em;
+}
+
+.birthday-banner {
+  font-size: 25px;
+  background: #fff3cd;
+  color: #674e03;
+  border: 1px solid #ffeeba;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-family: "Comforter Brush", cursive;
+  font-weight: 400;
+  font-style: 40px;
+}
+
+.typewriter-wrapper {
+  display: grid;
+}
+
+.typewriter-text, .typewriter-ghost {
+  grid-area: 1 / 1 / 2 / 2; 
+}
+
+.typewriter-ghost {
+  visibility: hidden; 
+}
+
+.typewriter-text::after {
+  content: '|';
+  font-weight: normal;
+  opacity: 0;
+}
+
+.typewriter-text.typing::after {
+  opacity: 1;
+  animation: blink-cursor 0.8s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+
+body.party-mode {
+  animation: rainbow-bg 3s linear infinite;
+}
+
+@keyframes rainbow-bg {
+  0% { background: #ff9a9e; }
+  25% { background: #fecfef; }
+  50% { background: #a1c4fd; }
+  75% { background: #c2e9fb; }
+  100% { background: #ff9a9e; }
+}
+
+#shrimp-easter-egg {
+  position: fixed;
+  bottom: 20px;
+  left: -100px; 
+  font-size: 50px;
+  cursor: pointer;
+  z-index: 9999; 
+}
+
+.shrimp-crawling {
+  animation: crawl-across 15s linear forwards; 
+}
+
+@keyframes crawl-across {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 200px)); } 
 }
