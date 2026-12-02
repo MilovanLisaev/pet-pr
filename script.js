@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
  
  console.log(
-    "%cПривет, любопытный пользователь! 🕵️‍♂️\n%cТы нашел секретное сообщение. Благодарю тебя за то, что ты нашёл время уделить внимание моему творчеству. 🤩 \nЕсли хочешь связаться - жми на кнопку 'Мои соцсети'! 👁️✨",
+    "%cПривет, любопытный пользователь! 🕵️‍♂️\n%cТы нашёл секретное сообщение. Благодарю тебя за то, что ты уделил внимание моему творчеству. 🤩 \nЕсли хочешь связаться - жми на кнопку 'Мои соцсети'! 👁️✨",
     "color: #0f766e; font-size: 20px; font-weight: bold; font-family: sans-serif;",
     "color: #333; font-size: 14px; font-family: sans-serif;"
   );
@@ -269,7 +269,7 @@ document.addEventListener("DOMContentLoaded", function() {
   
   if (yearElement) {
     yearElement.style.cursor = "pointer";
-    yearElement.title = "Кажется, тут что-то есть. Что же это могло быть? 👀";
+    yearElement.title = "Кажется, тут что-то есть. Что же это может быть? 👀";
     
     yearElement.addEventListener("click", () => {
       document.body.style.transition = "filter 0.4s ease";
@@ -278,6 +278,90 @@ document.addEventListener("DOMContentLoaded", function() {
       setTimeout(() => {
         document.body.style.filter = "none";
       }, 2000);
+    });
+  }
+
+
+  let typedBuffer = "";
+  
+  const secretWords = {
+    "шоколадка": "🍫",
+    "пицца": "🍕",
+    "чай": "🍵"
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key.length === 1) {
+      typedBuffer += e.key.toLowerCase();
+      
+      if (typedBuffer.length > 10) {
+        typedBuffer = typedBuffer.slice(-10);
+      }
+
+      for (const [word, emoji] of Object.entries(secretWords)) {
+        if (typedBuffer.endsWith(word)) {
+          createEmojiRain(emoji);
+          typedBuffer = "";
+          break;
+        }
+      }
+    }
+  });
+
+  function createEmojiRain(emoji) {
+    for (let i = 0; i < 25; i++) {
+      const element = document.createElement("div");
+      element.textContent = emoji;
+      element.style.position = "fixed";
+      element.style.left = Math.random() * 100 + "vw";
+      element.style.top = "-50px";
+      element.style.fontSize = (Math.random() * 20 + 20) + "px";
+      element.style.zIndex = "9999";
+      element.style.pointerEvents = "none";
+      element.style.transition = `transform ${Math.random() * 2 + 2}s linear, opacity ${Math.random() * 2 + 2}s linear`;
+      
+      document.body.appendChild(element);
+
+      setTimeout(() => {
+        element.style.transform = `translateY(110vh) rotate(${Math.random() * 720 - 360}deg)`;
+        element.style.opacity = "0";
+      }, 50);
+
+      setTimeout(() => element.remove(), 5000);
+    }
+  }
+
+
+  const errorImg = document.getElementById("error-img");
+  const errorText = document.getElementById("error-text");
+
+  if (errorImg) {
+    errorImg.style.cursor = "pointer";
+    let clickCount = 0;
+
+    errorImg.addEventListener("click", () => {
+      clickCount++;
+      
+      errorImg.style.transition = "transform 1s ease-in-out";
+      errorImg.style.transform = `rotate(${clickCount * 360}deg)`;
+
+      if (clickCount === 1) {
+        errorText.textContent = "Ой! Что-то меня закружило... 😵‍💫";
+      } else if (clickCount === 3) {
+        errorText.textContent = "Так и на орбиту отправиться можно... 🚀";
+      } else if (clickCount === 5) {
+        errorText.textContent = "Ладно-ладно, ты победил. Возвращайся на главную! ✌️🥇";
+      }
+    });
+  }
+
+
+  const lostWord = document.getElementById("lost-word");
+  if (lostWord) {
+    lostWord.addEventListener("click", () => {
+      alert("🍫 ПОЗДРАВЛЯЮ! Ты нашёл виртуальную шоколадку! Спасибо, что играешь в мои игры!");
+      lostWord.style.color = "#d11a66";
+      lostWord.style.fontWeight = "bold";
     });
   }
 
