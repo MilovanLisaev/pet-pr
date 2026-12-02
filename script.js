@@ -282,6 +282,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
 
+
   let typedBuffer = "";
   
   const secretWords = {
@@ -290,21 +291,29 @@ document.addEventListener("DOMContentLoaded", function() {
     "чай": "🍵"
   };
 
+  function checkSecretWord(text) {
+    typedBuffer += text.toLowerCase();
+    if (typedBuffer.length > 10) typedBuffer = typedBuffer.slice(-10);
+
+    for (const [word, emoji] of Object.entries(secretWords)) {
+      if (typedBuffer.endsWith(word)) {
+        createEmojiRain(emoji);
+        typedBuffer = "";
+        break; 
+      }
+    }
+  }
+
   document.addEventListener("keydown", (e) => {
     if (e.key.length === 1) {
-      typedBuffer += e.key.toLowerCase();
-      
-      if (typedBuffer.length > 10) {
-        typedBuffer = typedBuffer.slice(-10);
-      }
+      checkSecretWord(e.key);
+    }
+  });
 
-      for (const [word, emoji] of Object.entries(secretWords)) {
-        if (typedBuffer.endsWith(word)) {
-          createEmojiRain(emoji);
-          typedBuffer = "";
-          break;
-        }
-      }
+
+  document.addEventListener("input", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+      checkSecretWord(e.data || "");
     }
   });
 
@@ -362,6 +371,117 @@ document.addEventListener("DOMContentLoaded", function() {
       alert("🍫 ПОЗДРАВЛЯЮ! Ты нашёл виртуальную шоколадку! Спасибо, что играешь в мои игры!");
       lostWord.style.color = "#d11a66";
       lostWord.style.fontWeight = "bold";
+    });
+  }
+
+
+   //ЧАТ
+  const openChatBtn = document.getElementById("open-chat-btn");
+  const chatModal = document.getElementById("chat-modal");
+  const closeChatBtn = document.getElementById("close-chat-btn");
+  const chatBody = document.getElementById("chat-body");
+  const chatOptions = document.getElementById("chat-options");
+  const chatCharName = document.getElementById("chat-char-name");
+
+  if (openChatBtn && chatModal) {
+    chatCharName.textContent = "Гесперос"; 
+
+    //СЦЕНАРИЙ
+    const dialogueData = {
+
+      start: {
+        charText: "Привет! Что тебя интересует?",
+        options: [
+          { text: "Привет! Расскажи о себе.", next: "about" },
+          { text: "Приветик! Не хочешь посплетничать?", next: "secret" }
+        ]
+      },
+      // Ветка 1
+      about: {
+        charText: "Ох... Я, наверное, не смогу сказать чего-то особенного... Ну, я просто учёный, женатый на работе и имеющий роман с творчеством.",
+        options: [
+          { text: "Круто! Что за творчество?", next: "arts" },
+          { text: "Круто! Раз ты учёный, то, наверное, многое знаешь?", next: "science" }
+        ]
+      },
+      arts: {
+        charText: "Я люблю рисовать. Зарисовки для души и забавные комиксы. Жаль, правда, что мне не всегда хватает всех 24 часов в сутках на это...",
+        options: [
+          { text: "Вау, неплохо! Я думаю, твои старания не будут напрасны! 🍀", next: "end" }
+        ]
+      },
+      science:{
+        charText: "Ну, мнОгое - это, кОнечно, преувЕличение... Но, вынужден признаТь, что мой Диапазон знаний дейстВительно обширен. Впрочем, ничего удивитеЛьного. Просто издержки професСии 🤷‍♂️",
+        options: [
+          { text: "Впечатляет! 🤔", next: "end" }
+        ]
+      },
+  
+      // Ветка 2 (подсказка)
+      secret: {
+        charText: "Сплетни? Не мой конёк, но я слышал, что один учёный из соседнего проекта очень любит сладости 🍫",
+        options: [
+          { text: "Ого! Это какой-то намёк?", next: "thanks" }
+        ]
+      },
+      thanks: {
+        charText: "Кто знает. Мы же просто сплетничаем 👁️",
+        options: [
+          { text: "Окей, интересная информация! 😉", next: "end" }
+        ]
+      }
+    };
+
+    //отрисовка сообщений
+    function renderDialogue(nodeId) {
+      if (nodeId === 'end') {
+        chatModal.close();
+        return;
+      }
+
+      const node = dialogueData[nodeId];
+      if (!node) return;
+
+      chatOptions.innerHTML = "";
+
+      setTimeout(() => {
+        const charMsg = document.createElement("div");
+        charMsg.className = "message character";
+        charMsg.textContent = node.charText;
+        chatBody.appendChild(charMsg);
+        
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        node.options.forEach(option => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = option.text;
+          
+          btn.addEventListener("click", () => {
+            const userMsg = document.createElement("div");
+            userMsg.className = "message user";
+            userMsg.textContent = option.text;
+            chatBody.appendChild(userMsg);
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            renderDialogue(option.next);
+          });
+          
+          chatOptions.appendChild(btn);
+        });
+      }, 400);
+    }
+
+    openChatBtn.addEventListener("click", () => {
+      chatBody.innerHTML = "";
+      chatOptions.innerHTML = "";
+      chatModal.showModal();
+      
+      renderDialogue('start');
+    });
+
+    closeChatBtn.addEventListener("click", () => {
+      chatModal.close();
     });
   }
 
